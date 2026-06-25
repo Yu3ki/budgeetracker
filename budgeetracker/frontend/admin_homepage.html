@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar admin-sidebar">
+      <a href="admin_homepage.html" class="brand sidebar-brand">
+        <span class="brand-icon">B</span>
+        Budgee
+      </a>
+
+      <nav class="side-nav">
+        <a href="admin_homepage.html" class="active">Admin Dashboard</a>
+        <a href="admin_management.html">Management</a>
+        <a href="admin_system.html">System</a>
+      </nav>
+
+      <div class="sidebar-profile">
+        <div class="avatar admin-avatar">A</div>
+        <div>
+          <strong>Admin Mode</strong>
+          <span>System control</span>
+        </div>
+        <button onclick="logout()" class="btn btn-soft full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <section id="admin-dashboard" class="page-section">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Admin Dashboard</p>
+            <h1>Global finance control center</h1>
+            <p class="muted">Monitor total platform statistics and manage BudgeeTracker resources.</p>
+          </div>
+          <span class="chip admin-chip">Admin Access</span>
+        </header>
+
+        <div class="stats-grid">
+          <article class="stat-card income-card">
+            <span>Total Income</span>
+            <h2>$128,500</h2>
+            <p>All user records</p>
+          </article>
+          <article class="stat-card expense-card">
+            <span>Total Expenses</span>
+            <h2>$96,300</h2>
+            <p>All spending records</p>
+          </article>
+          <article class="stat-card balance-card">
+            <span>Balance</span>
+            <h2>$32,200</h2>
+            <p>Platform total balance</p>
+          </article>
+        </div>
+
+        <div class="admin-grid">
+          <section id="management" class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Management Action</p>
+                <h2>Admin tools</h2>
+              </div>
+            </div>
+
+            <div class="management-list">
+              <a href="admin_management.html" class="management-card">
+                <div>
+                  <strong>Manage Users</strong>
+                  <p>View, edit, or remove user accounts.</p>
+                </div>
+                <span>→</span>
+              </a>
+
+              <a href="admin_management.html" class="management-card">
+                <div>
+                  <strong>Manage Transactions</strong>
+                  <p>Review platform income and expense records.</p>
+                </div>
+                <span>→</span>
+              </a>
+
+              <a href="admin_management.html" class="management-card">
+                <div>
+                  <strong>Manage Categories</strong>
+                  <p>Edit transaction categories and budget labels.</p>
+                </div>
+                <span>→</span>
+              </a>
+            </div>
+          </section>
+
+          <aside id="system" class="panel system-panel">
+            <p class="eyebrow">System Status</p>
+            <h2>Overview</h2>
+
+            <div class="system-row">
+              <span>Active Users</span>
+              <strong>1,240</strong>
+            </div>
+            <div class="system-row">
+              <span>Transactions</span>
+              <strong>8,932</strong>
+            </div>
+            <div class="system-row">
+              <span>Categories</span>
+              <strong>18</strong>
+            </div>
+
+            <div class="system-health">
+              <span></span>
+              System running normally
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/logout.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

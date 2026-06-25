@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | Couple Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .couple-page {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .status-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      padding: 1.25rem;
+      border-radius: 28px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .status-card.connected {
+      background: linear-gradient(135deg, #ecfdf3, #ffffff);
+      border-color: #bbf7d0;
+    }
+
+    .status-card.pending {
+      background: linear-gradient(135deg, #fffbeb, #ffffff);
+      border-color: #fde68a;
+    }
+
+    .status-text {
+      min-width: 0;
+    }
+
+    .status-text h3 {
+      margin: 0 0 0.4rem;
+      color: #0f172a;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    .couple-request-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.2fr) minmax(260px, 0.9fr) minmax(260px, 0.9fr);
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .couple-workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 1fr) minmax(380px, 1fr);
+      gap: 1.2rem;
+      align-items: start;
+      margin-top: 1.25rem;
+    }
+
+    .couple-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.48fr) minmax(620px, 1.52fr);
+      gap: 1.2rem;
+      align-items: start;
+      margin-top: 1.25rem;
+    }
+
+    .couple-panel {
+      min-width: 0;
+      height: fit-content;
+    }
+
+    .couple-panel h2 {
+      margin-bottom: 0.45rem;
+    }
+
+    .input-action {
+      display: flex;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    .input-action input {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .input-action input:focus,
+    .expense-form-grid input:focus,
+    .expense-form-grid select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.12);
+    }
+
+    .request-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .request-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .request-card > div:first-child {
+      min-width: 0;
+    }
+
+    .request-card strong,
+    .request-card p {
+      overflow-wrap: anywhere;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .badge-me,
+    .badge-partner {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .badge-me {
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .badge-partner {
+      color: #7e22ce;
+      background: #faf5ff;
+    }
+
+    .danger-btn {
+      background: linear-gradient(135deg, #fff1f2, #fff);
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      min-height: 48px;
+    }
+
+    .danger-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(190, 18, 60, 0.12);
+    }
+
+    .expense-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .expense-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .expense-form-grid input,
+    .expense-form-grid select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-family: inherit;
+      outline: none;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .expense-form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-weight: 850;
+      color: #344054;
+      min-width: 0;
+    }
+
+    .budget-progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.9rem;
+    }
+
+    .budget-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .budget-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .budget-mini-grid div {
+      background: linear-gradient(135deg, #f8fbff, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.95rem;
+      min-width: 0;
+    }
+
+    .budget-mini-grid span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .budget-mini-grid strong {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      letter-spacing: -0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: #fff;
+      margin-top: 1rem;
+    }
+
+    .data-table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      color: #334155;
+      font-size: 0.92rem;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .shared-note {
+      padding: 0.85rem 1rem;
+      border-radius: 20px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 750;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1200px) {
+      .couple-request-grid,
+      .couple-workspace-grid,
+      .couple-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .status-card,
+      .request-card,
+      .input-action {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .expense-form-grid,
+      .budget-mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .mini-actions .btn,
+      .mini-actions .chip {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <a href="user_homepage.html" class="brand sidebar-brand">
+        <span class="brand-icon">B</span> Budgee
+      </a>
+
+      <nav class="side-nav">
+        <a href="user_homepage.html">Dashboard</a>
+        <a href="user_couplemanagement.html" class="active">Couple Management</a>
+        <a href="user_alerts.html">Alerts</a>
+      </nav>
+
+      <div class="sidebar-profile">
+        <div class="avatar">U</div>
+        <div>
+          <strong>User Mode</strong>
+          <span>Personal account</span>
+        </div>
+        <button onclick="logout()" class="btn btn-soft full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <section id="couple" class="page-section couple-page">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Couple Management</p>
+            <h1>Shared budget workspace</h1>
+            <p class="muted">Link with your partner, manage a monthly couple budget, and track only shared couple expenses.</p>
+          </div>
+        </header>
+
+        <div id="coupleStatus" class="status-card">
+          <div class="status-text">
+            <h3>Loading couple status...</h3>
+            <p class="muted" style="margin:0;">Checking your linked partner data.</p>
+          </div>
+          <span style="font-size: 2rem;">🔗</span>
+        </div>
+
+        <div id="notLinkedArea" class="couple-request-grid">
+          <section class="panel couple-panel">
+            <p class="eyebrow">Invite</p>
+            <h2>Invite Partner</h2>
+            <p class="muted" style="margin-bottom: 1rem;">Search by username or email, then send a real couple request. Both accounts will get notifications.</p>
+            <form id="partnerRequestForm" class="form inline-form">
+              <label for="partnerUsername" style="display:block; margin-bottom: 0.5rem;">Partner Username or Email</label>
+              <div class="input-action">
+                <input type="text" id="partnerUsername" placeholder="@username or email@example.com" />
+                <button type="submit" class="btn btn-primary">Send Invite</button>
+              </div>
+              <p id="coupleMessage" class="muted" style="margin-top: 0.75rem;"></p>
+            </form>
+          </section>
+
+          <section class="panel couple-panel">
+            <p class="eyebrow">Incoming</p>
+            <h2>Pending Requests</h2>
+            <p class="muted">Users who want to link a shared budget workspace with you.</p>
+            <div id="incomingRequests" class="request-list"></div>
+          </section>
+
+          <section class="panel couple-panel">
+            <p class="eyebrow">Outgoing</p>
+            <h2>Sent Requests</h2>
+            <p class="muted">Requests waiting for your partner to answer.</p>
+            <div id="outgoingRequests" class="request-list"></div>
+          </section>
+        </div>
+
+        <div id="linkedArea" style="display:none;">
+          <div class="stats-grid">
+            <article class="stat-card income-card">
+              <span>All Couple Expenses</span>
+              <h2 id="combinedExpenses">$0.00</h2>
+              <p>Only shared workspace expenses</p>
+            </article>
+            <article class="stat-card expense-card">
+              <span>My Couple Expenses</span>
+              <h2 id="myExpenses">$0.00</h2>
+              <p>Added from shared workspace</p>
+            </article>
+            <article class="stat-card balance-card" style="border-left: 4px solid #3b82f6;">
+              <span id="partnerExpenseLabel">Partner Expenses</span>
+              <h2 id="partnerExpenses">$0.00</h2>
+              <p>Added from shared workspace</p>
+            </article>
+          </div>
+
+          <div class="couple-workspace-grid">
+            <section class="panel couple-panel">
+              <p class="eyebrow">Budgeting</p>
+              <h2>Couple Budget</h2>
+              <p class="muted">Set a monthly budget for shared couple expenses only. Personal dashboard expenses are not counted here.</p>
+              <div class="budget-mini-grid">
+                <div><span>Budget</span><strong id="coupleBudgetAmount">$0.00</strong></div>
+                <div><span>Spent This Month</span><strong id="monthlySharedSpent">$0.00</strong></div>
+                <div><span>Remaining</span><strong id="monthlyBudgetRemaining">$0.00</strong></div>
+              </div>
+              <div class="budget-progress-wrap"><div id="budgetProgressBar" class="budget-progress-bar"></div></div>
+              <p id="budgetProgressText" class="muted" style="margin-top:0.5rem;">0% used</p>
+              <form id="budgetForm" class="expense-form-grid">
+                <label>Month
+                  <input id="budgetMonthInput" type="month" required>
+                </label>
+                <label>Budget Amount ($)
+                  <input id="budgetAmountInput" type="number" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <div class="full">
+                  <button type="submit" class="btn btn-primary">Save Couple Budget</button>
+                  <p id="budgetMessage" class="muted" style="margin-top:0.75rem;"></p>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel couple-panel">
+              <p class="eyebrow">Shared Expense</p>
+              <h2>Add Shared Expense</h2>
+              <p class="muted">Add expenses here only when they belong to the couple/shared budget. Personal expenses from Dashboard will not appear here.</p>
+              <form id="sharedExpenseForm" class="expense-form-grid">
+                <label class="full">Description
+                  <input id="sharedExpenseDescription" type="text" placeholder="e.g., Dinner date, groceries" required>
+                </label>
+                <label>Category
+                  <select id="sharedExpenseCategory" required>
+                    <option value="Food & Dining">Food & Dining</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills & Utilities">Bills & Utilities</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label>Amount ($)
+                  <input id="sharedExpenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Date
+                  <input id="sharedExpenseDate" type="date" required>
+                </label>
+                <label>Note
+                  <input id="sharedExpenseNote" type="text" placeholder="Optional note">
+                </label>
+                <div class="full">
+                  <button type="submit" class="btn btn-primary">Add Shared Expense</button>
+                  <p id="sharedExpenseMessage" class="muted" style="margin-top:0.75rem;"></p>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="couple-bottom-grid">
+            <section class="panel couple-panel">
+              <p class="eyebrow">Settings</p>
+              <h2>Shared Wallet Settings</h2>
+              <p class="muted">Linked partners can view only shared couple expenses while connected. Personal dashboard expenses stay private.</p>
+              <div class="shared-note">Disconnecting stops partner access to the shared workspace immediately.</div>
+              <button id="disconnectPartnerBtn" class="danger-btn" type="button">💔 Disconnect Partner Account</button>
+            </section>
+
+            <section class="panel couple-panel">
+              <p class="eyebrow">History</p>
+              <h2>Shared Couple Expense History</h2>
+              <p id="partnerHistorySubtitle" class="muted">Only expenses added through Shared Budget Workspace appear here.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Owner</th>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Note</th>
+                      <th>Amount</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sharedExpenseBody">
+                    <tr><td colspan="7" style="text-align:center; padding:20px;">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/logout.js"></script>
+  <script src="js/couple.js"></script>
+</body>
+</html>

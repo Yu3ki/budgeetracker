@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | User Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: #fff; border-radius: 8px; overflow: hidden; }
+    .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+    .data-table th { background-color: #f8f9fa; font-weight: 600; color: #333; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: end; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea { padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+    .form-actions { display: flex; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+    .badge-income { color: #15803d; font-weight: 700; }
+    .badge-expense { color: #dc2626; font-weight: 700; }
+    @media (max-width: 900px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <a href="user_homepage.html" class="brand sidebar-brand">
+        <span class="brand-icon">B</span> Budgee
+      </a>
+
+      <nav class="side-nav">
+        <a href="user_homepage.html" class="active">Dashboard</a>
+        <a href="user_couplemanagement.html">Couple Management</a>
+        <a href="user_alerts.html">Alerts</a>
+      </nav>
+
+      <div class="sidebar-profile">
+        <div class="avatar">U</div>
+        <div>
+          <strong>User Mode</strong>
+          <span>Personal account</span>
+        </div>
+        <button onclick="logout()" class="btn btn-soft full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <section id="dashboard" class="page-section">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">User Dashboard</p>
+            <h1>Good morning, Budgee user</h1>
+            <p class="muted">Here is your real income and expense history from the database.</p>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <article class="stat-card income-card">
+            <span>Total Income</span>
+            <h2>$0.00</h2>
+            <p>All recorded income</p>
+          </article>
+          <article class="stat-card expense-card">
+            <span>Total Expenses</span>
+            <h2>$0.00</h2>
+            <p>All recorded expenses</p>
+          </article>
+          <article class="stat-card balance-card">
+            <span>Remaining Balance</span>
+            <h2>$0.00</h2>
+            <p>Income minus expenses</p>
+          </article>
+        </div>
+
+        <div class="panel" style="margin-top: 2rem;">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Quick Action</p>
+              <h2>Add Income or Expense</h2>
+            </div>
+          </div>
+          <form id="transactionForm" style="margin-top: 1rem;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="transactionType">Type</label>
+                <select id="transactionType" required>
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="transactionDescription">Name / Description</label>
+                <input id="transactionDescription" type="text" placeholder="e.g., Salary, Grocery Shopping" required>
+              </div>
+              <div class="form-group">
+                <label for="transactionCategory">Category / Source</label>
+                <select id="transactionCategory" required></select>
+              </div>
+              <div class="form-group">
+                <label for="transactionAmount">Amount ($)</label>
+                <input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="form-group">
+                <label for="transactionDate">Date</label>
+                <input id="transactionDate" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="transactionNote">Optional Note</label>
+                <input id="transactionNote" type="text" placeholder="Optional note">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add Record</button>
+              <span id="transactionMessage" class="muted"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" style="margin-top: 2rem;">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">History</p>
+              <h2>Full Transaction History</h2>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Category / Source</th>
+                <th>Note</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTableBody">
+              <tr><td colspan="7" style="text-align:center; padding:20px;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/logout.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

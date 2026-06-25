@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | System Status</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .metric-card { padding: 1.5rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .metric-card span { display: block; color: #64748b; font-size: 0.9em; margin-bottom: 0.5rem; }
+    .metric-card h3 { margin: 0; font-size: 1.5rem; color: #0f172a; }
+    .log-terminal { background: #1e293b; color: #38bdf8; padding: 1.5rem; border-radius: 8px; font-family: monospace; margin-top: 2rem; height: 200px; overflow-y: auto; }
+    .log-line { margin-bottom: 0.5rem; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .log-time { color: #94a3b8; margin-right: 10px; }
+    .log-warning { color: #facc15; }
+  </style>
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar admin-sidebar">
+      <a href="admin_homepage.html" class="brand sidebar-brand">
+        <span class="brand-icon">B</span> Budgee
+      </a>
+      <nav class="side-nav">
+        <a href="admin_homepage.html">Admin Dashboard</a>
+        <a href="admin_management.html">Management</a>
+        <a href="admin_system.html" class="active">System</a>
+      </nav>
+      <div class="sidebar-profile">
+        <div class="avatar admin-avatar">A</div>
+        <div>
+          <strong>Admin Mode</strong>
+          <span>System control</span>
+        </div>
+        <button onclick="logout()" class="btn btn-soft full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <section id="system" class="page-section">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">System Status</p>
+            <h1>Platform Overview & Health</h1>
+            <p class="muted">Monitor real-time system health, database latency, and server logs.</p>
+          </div>
+          <div class="system-health" style="background: #d4edda; color: #155724; padding: 8px 16px; border-radius: 20px; font-weight: 500;">
+            🟢 All Systems Operational
+          </div>
+        </header>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span>Server Uptime</span>
+            <h3>99.98%</h3>
+            <small style="color: green;">↑ Stable</small>
+          </div>
+          <div class="metric-card">
+            <span>Database Latency</span>
+            <h3>42 ms</h3>
+            <small style="color: green;">Optimal</small>
+          </div>
+          <div class="metric-card">
+            <span>Active Users (Live)</span>
+            <h3>1,240</h3>
+          </div>
+          <div class="metric-card">
+            <span>Total API Calls Today</span>
+            <h3>45,892</h3>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 2rem;">
+          <h2>Live System Event Logs</h2>
+          <p class="muted">Last 50 system activities and security events.</p>
+          
+          <div class="log-terminal">
+            <div class="log-line">
+              <span class="log-time">[2026-05-16 10:15:02]</span> INFO: Scheduled database backup completed successfully.
+            </div>
+            <div class="log-line">
+              <span class="log-time">[2026-05-16 10:12:45]</span> INFO: User #USR-003 initiated password reset protocol.
+            </div>
+            <div class="log-line log-warning">
+              <span class="log-time">[2026-05-16 10:05:11]</span> WARN: High memory usage detected on Worker Node 2 (85%). Auto-scaling triggered.
+            </div>
+            <div class="log-line">
+              <span class="log-time">[2026-05-16 10:00:00]</span> INFO: Daily transaction summary generated.
+            </div>
+            <div class="log-line">
+              <span class="log-time">[2026-05-16 09:58:22]</span> INFO: Admin session established from IP 192.168.1.105.
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+  <script src="js/logout.js"></script>
+</body>
+</html>

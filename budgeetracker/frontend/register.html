@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-layout register-layout">
+    <section class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">Create Account</p>
+        <h2>Start tracking smarter</h2>
+        <p class="muted">Create a real account saved in the database.</p>
+
+        <form id="registerForm" class="form">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Your name" required />
+
+          <label for="newUsername">Username</label>
+          <input type="text" id="newUsername" placeholder="Choose a username" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required />
+
+          <label for="newPassword">Password</label>
+          <input type="password" id="newPassword" placeholder="Create a password" required />
+
+          <button type="submit" class="btn btn-primary full-width">Register</button>
+          <p id="registerMessage" class="success-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="auth-visual register-visual">
+      <a href="index.html" class="brand auth-brand">
+        <span class="brand-icon">B</span>
+        BudgeeTracker
+      </a>
+
+      <div class="auth-visual-content">
+        <p class="eyebrow light">Beautiful finance tracking</p>
+        <h1>Build healthier money habits with Budgee.</h1>
+        <p>
+          Manage personal spending, shared couple budgets, and smart alerts
+          through one clean and modern interface.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/register.js"></script>
+</body>
+</html>

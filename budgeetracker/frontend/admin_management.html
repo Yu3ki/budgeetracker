@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | Management Tools</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+    .data-table th { background-color: #f8f9fa; font-weight: 600; color: #333; }
+    .toolbar { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+    .search-input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; width: 300px; }
+    .btn-action { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9em; }
+    .btn-edit { background: #007bff; color: white; margin-right: 5px; }
+    .btn-delete { background: #dc3545; color: white; }
+  </style>
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-layout">
+    <aside class="sidebar admin-sidebar">
+      <a href="admin_homepage.html" class="brand sidebar-brand">
+        <span class="brand-icon">B</span> Budgee
+      </a>
+      <nav class="side-nav">
+        <a href="admin_homepage.html">Admin Dashboard</a>
+        <a href="admin_management.html" class="active">Management</a>
+        <a href="admin_system.html">System</a>
+      </nav>
+      <div class="sidebar-profile">
+        <div class="avatar admin-avatar">A</div>
+        <div>
+          <strong>Admin Mode</strong>
+          <span>System control</span>
+        </div>
+        <button onclick="logout()" class="btn btn-soft full-width">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <section id="management" class="page-section">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Management Action</p>
+            <h1>User & Platform Management</h1>
+            <p class="muted">Control user accounts, transactions, and application categories.</p>
+          </div>
+          <span class="chip admin-chip">Admin Access</span>
+        </header>
+
+        <div class="management-list">
+          <div class="management-card" style="background: #eef2ff; border: 1px solid #c7d2fe;">
+            <div>
+              <strong>Manage Categories</strong>
+              <p>18 Active Budget Categories</p>
+            </div>
+            <span>⚙️</span>
+          </div>
+          <div class="management-card" style="background: #f0fdf4; border: 1px solid #bbf7d0;">
+            <div>
+              <strong>Data Export</strong>
+              <p>Download CSV/PDF reports</p>
+            </div>
+            <span>📥</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 2rem;">
+          <div class="toolbar">
+            <h2>User Directory</h2>
+            <div>
+              <input type="text" class="search-input" placeholder="Search users by name or email...">
+              <button class="btn btn-action btn-edit" style="margin-left: 10px;">+ Add New User</button>
+            </div>
+          </div>
+          
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Join Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#USR-001</td>
+                <td>John Doe</td>
+                <td>johndoe@email.com</td>
+                <td>2026-01-15</td>
+                <td>
+                  <button class="btn-action btn-edit">Edit</button>
+                  <button class="btn-action btn-delete">Suspend</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#USR-002</td>
+                <td>Alice Wonderland</td>
+                <td>alice.w@email.com</td>
+                <td>2026-02-03</td>
+                <td>
+                  <button class="btn-action btn-edit">Edit</button>
+                  <button class="btn-action btn-delete">Suspend</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#USR-003</td>
+                <td>Mark Smith</td>
+                <td>mark.s@email.com</td>
+                <td>2026-04-20</td>
+                <td>
+                  <button class="btn-action btn-edit">Edit</button>
+                  <button class="btn-action btn-delete">Suspend</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/logout.js"></script>
+</body>
+</html>

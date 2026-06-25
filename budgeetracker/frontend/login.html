@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgeeTracker | Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-visual">
+      <a href="index.html" class="brand auth-brand">
+        <span class="brand-icon">B</span>
+        BudgeeTracker
+      </a>
+
+      <div class="auth-visual-content">
+        <p class="eyebrow light">Welcome back</p>
+        <h1>Your money dashboard is ready.</h1>
+        <p>
+          Login as <strong>user</strong> to view user pages, or as
+          <strong>admin</strong> to view admin pages.
+        </p>
+      </div>
+
+      <div class="glass-stats">
+        <div>
+          <span>Income</span>
+          <strong>$4.2k</strong>
+        </div>
+        <div>
+          <span>Expense</span>
+          <strong>$2.8k</strong>
+        </div>
+        <div>
+          <span>Balance</span>
+          <strong>$1.3k</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">Login</p>
+        <h2>Enter your account</h2>
+        <p class="muted">Demo username: <strong>user</strong> or <strong>admin</strong>.</p>
+
+        <form id="loginForm" class="form">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Type user or admin" autocomplete="off" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter any password" required />
+
+          <button type="submit" class="btn btn-primary full-width">Login</button>
+          <p id="loginError" class="error-message"></p>
+        </form>
+
+        <p class="auth-switch">
+          Do not have an account?
+          <a href="register.html">Register here</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
